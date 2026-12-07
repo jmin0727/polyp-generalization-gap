@@ -1,0 +1,7 @@
+data/
+models/
+__pycache__/
+.ipynb_checkpoints/
+
+# 가중치만 제외 (U-Net 98MB, YOLO 7MB) — 재학습으로 복원 가능
+*.pt
