@@ -3,5 +3,14 @@ models/
 __pycache__/
 .ipynb_checkpoints/
 
-# 가중치만 제외 (U-Net 98MB, YOLO 7MB) — 재학습으로 복원 가능
+# 가중치 — 재학습으로 복원 가능 (U-Net 93MB, YOLO 7~23MB)
 *.pt
+
+# 학습 산출물 — 로그·그래프·배치 이미지. 재학습으로 복원 가능
+outputs/runs/
+
+# 영상 렌더 결과 — 용량이 큼. 코드로 재생성 가능
+outputs/*.mp4
+
+# 마스크 캐시 — 앱이 첫 실행 때 자동 생성
+outputs/automask_*.npy

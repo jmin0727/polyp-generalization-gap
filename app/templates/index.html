@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>내시경 용종 검출 보조</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#0b0f14; --panel:#141a21; --line:#232d3a;
+  --fg:#dde5ee; --mut:#7d8c9c; --accent:#22c55e; --warn:#f59e0b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+     font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;
+     font-size:14px;-webkit-font-smoothing:antialiased}
+header{padding:18px 28px;border-bottom:1px solid var(--line);
+       display:flex;align-items:baseline;gap:14px}
+h1{font-size:17px;margin:0;font-weight:600;letter-spacing:-.3px}
+.sub{color:var(--mut);font-size:12px}
+.badge{margin-left:auto;color:var(--warn);font-size:11px;
+       border:1px solid var(--warn);padding:3px 9px;border-radius:3px}
+
+nav{display:flex;gap:2px;padding:0 28px;border-bottom:1px solid var(--line)}
+nav button{background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--mut);padding:13px 20px;font-size:14px;cursor:pointer;font-family:inherit}
+nav button:hover{color:var(--fg)}
+nav button.on{color:var(--fg);border-bottom-color:var(--accent)}
+
+main{padding:28px}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:14px;font-weight:600;margin:0 0 12px;color:var(--fg)}
+h2 span{color:var(--mut);font-weight:400;margin-left:8px;font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);
+      border-radius:6px;padding:20px;margin-bottom:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+table.tbl{border-collapse:collapse;font-size:13px;width:100%}
+.tbl th,.tbl td{padding:8px 14px;border-bottom:1px solid var(--line);text-align:right;
+  font-variant-numeric:tabular-nums}
+.tbl th{color:var(--mut);font-weight:500;font-size:12px}
+.tbl tbody th{text-align:left;color:var(--fg)}
+
+.ctl{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.ctl label{color:var(--mut)}
+select,input[type=file]{background:#0e141b;color:var(--fg);
+  border:1px solid var(--line);border-radius:4px;padding:7px 10px;font-family:inherit}
+input[type=range]{accent-color:var(--accent);width:170px;vertical-align:middle}
+button.go{background:var(--accent);color:#06240f;border:none;border-radius:4px;
+  padding:8px 18px;font-weight:600;cursor:pointer;font-family:inherit}
+.num{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
+
+.view{background:#000;border:1px solid var(--line);border-radius:4px;
+  min-height:200px;display:flex;align-items:center;justify-content:center}
+.view img{max-width:min(100%,520px);display:block}
+.ph{color:var(--mut);font-size:12px;padding:60px 0}
+.muted{color:var(--mut);font-size:12px;line-height:1.7}
+.note{color:var(--mut);font-size:12px;margin-top:10px;line-height:1.7}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--mut);
+  border-radius:3px;padding:2px 8px;font-size:11px;margin-right:6px}
+.stats{display:flex;gap:46px;margin:4px 0 20px;flex-wrap:wrap}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:27px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
+.stats span{color:var(--mut);font-size:12px;margin-top:5px}
+.hl td,.hl th{color:var(--accent)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>내시경 용종 검출 보조</h1>
+  <span class="sub">YOLOv8n-seg · 강건 재학습 · conf {{ conf }} / N {{ n }} / hold {{ k }}</span>
+  <span class="badge">연구용 — 임상 진단 사용 불가</span>
+</header>
+
+<nav>
+  <button data-t="1" class="on">성능 비교</button>
+  <button data-t="2">실패 사례</button>
+  <button data-t="3">검출 시연</button>
+</nav>
+
+<main>
+
+<!-- ───────── 탭 1 ───────── -->
+<section class="panel on" id="p1">
+  <div class="card">
+    <h2>최종 시연 설정 <span>YOLOv8n-seg · 개입② 강건 재학습</span></h2>
+    <div class="stats">
+      <div><b>{{ conf }}</b><span>conf · 검출 임계값</span></div>
+      <div><b>N {{ n }}</b><span>연속 2프레임이어야 표시</span></div>
+      <div><b>hold {{ k }}</b><span>끊겨도 0.08초 유지</span></div>
+    </div>
+    <table class="tbl">
+      <thead><tr><th></th><th>분당 오탐</th><th>영상 끊김</th><th>CVC 완전실패</th></tr></thead>
+      <tbody>
+        <tr><th>베이스라인</th><td>56.2</td><td>29</td><td>12.9%</td></tr>
+        <tr class="hl"><th>최종</th><td>24.2 (−57%)</td><td>10 (−66%)</td><td>7.4% (−43%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>개입별 성능 <span>Kvasir(노르웨이) 학습 → CVC(스페인) 시험</span></h2>
+    {{ perf|safe }}
+    <p class="note">
+      격차의 정체는 <b>못 찾는 것</b>(완전실패)이지 못 칠하는 것이 아님.
+      ①은 격차만 좁히고 ②는 실력을 올림 — 고치는 축이 달라 더해짐.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>영상 오탐 <span>정상 영상 4개 · 분당 오탐 횟수</span></h2>
+    {{ fp|safe }}
+    <p class="note">N은 연속 몇 프레임 검출돼야 표시할지. 올릴수록 오탐이 줄지만 첫 검출이 늦어짐.</p>
+  </div>
+
+  <div class="card">
+    <h2>hold 길이 선정 <span>깜빡임 vs 오탐 화면시간</span></h2>
+    {{ hold|safe }}
+    <p class="note">
+      k=2 → 4 구간은 끊김 <b>1회</b> 줄이는 데 오탐 화면시간을 +0.029 지불 — 본전을 못 뽑음.
+      k=8은 정상 영상의 16%에서 가짜 박스가 떠 있어, 오탐을 줄였다는 주장과 충돌함.
+    </p>
+  </div>
+</section>
+
+<section class="panel" id="p2">
+  <div class="card">
+    <h2>필터 동작 <span>용종 영상 ced5f4a7 · 23.5초</span></h2>
+    <div class="view"><img src="/fig/n_filter.png" onerror="this.outerHTML='<div class=ph>n_filter.png 없음</div>'"></div>
+    <p class="note">
+      <b>N</b>은 연속 2프레임이어야 켜고, <b>hold</b>는 끊겨도 0.08초 더 유지함.
+      끊김 <b>29 → 14 → 10회</b> — 용종 구간은 그대로 남고 짧은 잡음만 사라짐.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>완전실패 두 종류 <span>CVC 55건 / 612건 (9.0%)</span></h2>
+    <div class="view"><img src="/fig/fail_grid.png" onerror="this.outerHTML='<div class=ph>fail_grid.png 없음</div>'"></div>
+    <p class="note">노랑 = 정답 위치, 초록 = 모델 예측. Dice=0은 <b>예측이 없다</b>가 아니라 <b>겹침이 없다</b>는 뜻.</p>
+
+    <table class="tbl" style="margin-top:16px">
+      <thead><tr><th></th><th>건수</th><th>밝기</th><th>선명도</th><th>크기</th></tr></thead>
+      <tbody>
+        <tr><th>CVC 전체</th><td>612</td><td>95.2</td><td>139.2</td><td>0.088</td></tr>
+        <tr><th>미검출</th><td>49</td><td>93.8</td><td>114.4</td><td>0.070</td></tr>
+        <tr><th>엉뚱한 곳</th><td>6</td><td>119.7</td><td>132.4</td><td>0.025</td></tr>
+      </tbody>
+    </table>
+    <p class="note">
+      <b>미검출</b>은 흐릿하고 작은 것 — 밝기는 전체와 같음(−1%).
+      <b>엉뚱한 곳</b>은 잘 보이는 화면의 극단적으로 작은 용종(전체의 1/3.5)으로,
+      옆의 더 큰 주름을 집음. 대응이 반대라 나눠 봐야 함.
+    </p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>오탐 원인 <span>모델이 보는 화면</span></h2>
+      <div class="view"><img src="/fig/q5_fp_asmodel.png" onerror="this.outerHTML='<div class=ph>q5_fp_asmodel.png 없음</div>'"></div>
+      <p class="note">
+        <span class="tag">과노출</span><span class="tag">모션블러</span>
+        정지 사진에 없는 조건이 영상에서 오탐을 만듦.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>한계 <span>측정 범위 밖</span></h2>
+      <p class="muted">
+        · <b>엉뚱한 곳 6건</b> — 방향은 뚜렷하나 수치는 흔들림<br>
+        · 용종 영상 1개 기준 — 일반화 근거로는 약함<br>
+        · 오탐 측정용 정상 영상에는 <b>기구가 등장하지 않음</b><br>
+        · 손 마스크 → 자동 마스크 교체 시 영상별 <b>-16% ~ +21%</b> 이동<br>
+        · 용종 영상에 정답 마스크가 없어 Dice 측정 불가<br>
+        · hold 구간의 윤곽은 <b>0.08초 전 위치</b> — 빠르게 움직이면 밀림<br>
+        · U-Net은 재학습 범위 밖 — 구조가 달라도 같은 결론인지 미검증
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 탭 3 ───────── -->
+<section class="panel" id="p3">
+  <div class="card">
+    <h2>설정</h2>
+    <div class="ctl">
+      <label>conf</label>
+      <input id="conf" type="range" min="0.05" max="0.60" step="0.05" value="{{ conf }}">
+      <span class="num" id="cv">{{ conf }}</span>
+      <label><input id="fix" type="checkbox"> 밝기 보정</label>
+    </div>
+    <p class="note">conf를 내리면 더 찾지만 더 헛짚음. 밝기 보정은 검출률을 올리고 경계 정확도를 낮춤.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>이미지 업로드</h2>
+      <div class="ctl">
+        <input id="file" type="file" accept="image/*">
+        <label><input id="my" type="checkbox" checked> <span class="dot" style="background:#00c85a"></span> YOLO</label>
+        <label><input id="mu" type="checkbox" checked> <span class="dot" style="background:#00dcff"></span> U-Net</label>
+      </div>
+      <div class="view"><img id="out"><div class="ph" id="ph1">이미지를 선택하세요</div></div>
+      <p class="note">conf 슬라이더는 <b>YOLO에만</b> 적용됨. U-Net은 확률 0.5 고정 — 두 모델의 임계값은 의미가 달라 같이 움직이면 비교가 깨짐.</p>
+    </div>
+
+    <div class="card">
+      <h2>영상 실시간 <span>N = {{ n }} · hold {{ k }}프레임</span></h2>
+      <div class="ctl">
+        <select id="vsel">
+          {% for v in videos %}<option>{{ v }}</option>{% endfor %}
+        </select>
+        <button class="go" id="play">재생</button>
+      </div>
+      <div class="view"><img id="vid"><div class="ph" id="ph2">영상을 선택하고 재생</div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.remove("on"));
+  document.querySelectorAll(".panel").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  $("p" + b.dataset.t).classList.add("on");
+});
+
+$("conf").oninput = () => { $("cv").textContent = $("conf").value; send(); };
+$("fix").onchange = send;
+$("file").onchange = send;
+$("my").onchange = send;
+$("mu").onchange = send;
+
+function send(){
+  const f = $("file").files[0];
+  if (!f) return;
+  const fd = new FormData();
+  fd.append("image", f);
+  fd.append("conf", $("conf").value);
+  fd.append("fix", $("fix").checked ? "1" : "0");
+  fd.append("yolo", $("my").checked ? "1" : "0");
+  fd.append("unet", $("mu").checked ? "1" : "0");
+  fetch("/predict", {method:"POST", body:fd})
+    .then(r => r.blob())
+    .then(b => { $("ph1").style.display = "none"; $("out").src = URL.createObjectURL(b); });
+}
+
+$("play").onclick = () => {
+  $("ph2").style.display = "none";
+  $("vid").src = "";                       // 이전 스트림 먼저 끊기
+  setTimeout(() => {
+    $("vid").src = `/stream?v=${encodeURIComponent($("vsel").value)}`
+                 + `&conf=${$("conf").value}&n={{ n }}&k={{ k }}&t=${Date.now()}`;
+  }, 100);
+};
+
+$("vsel").onchange = () => { $("vid").src = ""; $("ph2").style.display = "block"; };
+</script>
+</body>
+</html>
