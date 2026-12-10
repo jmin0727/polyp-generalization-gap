@@ -68,7 +68,7 @@ def perf_table():
             "cvc 완전실패":  p[("완전실패", "cvc")],
             "cvc 헛짚기":  p[("헛짚기", "cvc")],
         }).loc[["베이스라인", "① 밝기보정", "② 강건재학습", "①+②"]].round(4)
-        return g.to_html(classes="tbl", border=0)
+        return g.reset_index().to_html(index=False, classes="tbl", border=0)
     except Exception as e:
         return f"<p class='muted'>intervention2.csv 없음 ({e})</p>"
 
@@ -78,7 +78,8 @@ def fp_table():
     try:
         f = pd.read_csv(OUT / "q5_falsealarm2.csv")
         t = f.groupby(["모델", "conf", "N"]).분당오탐.mean().round(1).unstack("N")
-        return t.to_html(classes="tbl", border=0)
+        t.columns = [f"N={c}" for c in t.columns]        # 1,2,3 → N=1,N=2,N=3
+        return t.reset_index().to_html(index=False, classes="tbl", border=0)
     except Exception as e:
         return f"<p class='muted'>q5_falsealarm2.csv 없음 ({e})</p>"
 
@@ -89,7 +90,8 @@ def hold_table():
         h = pd.read_csv(OUT / "hold_sweep.csv", index_col=0)
         h = h[["끊김", "표시비율", "분당오탐", "오탐표시비율"]]
         h.columns = ["용종 끊김", "용종 표시비율", "정상 분당오탐", "정상 오탐표시비율"]
-        return h.to_html(classes="tbl", border=0)
+        return h.reset_index().rename(columns={"k": "hold k"}).to_html(
+            index=False, classes="tbl", border=0)
     except Exception as e:
         return f"<p class='muted'>hold_sweep.csv 없음 ({e})</p>"
 

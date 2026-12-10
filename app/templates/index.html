@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>내시경 용종 검출 보조</title>
+<title>용종 검출 AI의 병원 간 격차</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
@@ -14,19 +14,21 @@ body{margin:0;background:var(--bg);color:var(--fg);
      font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;
      font-size:14px;-webkit-font-smoothing:antialiased}
 header{padding:18px 28px;border-bottom:1px solid var(--line);
-       display:flex;align-items:baseline;gap:14px}
+       display:flex;align-items:baseline;gap:14px;
+       max-width:1700px;margin:0 auto}
 h1{font-size:17px;margin:0;font-weight:600;letter-spacing:-.3px}
 .sub{color:var(--mut);font-size:12px}
 .badge{margin-left:auto;color:var(--warn);font-size:11px;
        border:1px solid var(--warn);padding:3px 9px;border-radius:3px}
 
-nav{display:flex;gap:2px;padding:0 28px;border-bottom:1px solid var(--line)}
+nav{display:flex;gap:2px;padding:0 28px;border-bottom:1px solid var(--line);
+    max-width:1700px;margin:0 auto}
 nav button{background:none;border:none;border-bottom:2px solid transparent;
   color:var(--mut);padding:13px 20px;font-size:14px;cursor:pointer;font-family:inherit}
 nav button:hover{color:var(--fg)}
 nav button.on{color:var(--fg);border-bottom-color:var(--accent)}
 
-main{padding:28px}
+main{padding:28px;max-width:1700px;margin:0 auto}
 .panel{display:none}.panel.on{display:block}
 h2{font-size:14px;font-weight:600;margin:0 0 12px;color:var(--fg)}
 h2 span{color:var(--mut);font-weight:400;margin-left:8px;font-size:12px}
@@ -38,6 +40,8 @@ table.tbl{border-collapse:collapse;font-size:13px;width:100%}
 .tbl th,.tbl td{padding:8px 14px;border-bottom:1px solid var(--line);text-align:right;
   font-variant-numeric:tabular-nums}
 .tbl th{color:var(--mut);font-weight:500;font-size:12px}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tbody td:first-child{color:var(--fg);font-weight:500}
 .tbl tbody th{text-align:left;color:var(--fg)}
 
 .ctl{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:16px}
@@ -50,8 +54,9 @@ button.go{background:var(--accent);color:#06240f;border:none;border-radius:4px;
 .num{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
 
 .view{background:#000;border:1px solid var(--line);border-radius:4px;
-  min-height:200px;display:flex;align-items:center;justify-content:center}
-.view img{max-width:min(100%,520px);display:block}
+  height:400px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.view img{height:100%;max-width:100%;object-fit:contain;display:block}
+.view img:not([src]){display:none}        /* 사진 넣기 전 빈 태그가 폭을 먹지 않게 */
 .ph{color:var(--mut);font-size:12px;padding:60px 0}
 .muted{color:var(--mut);font-size:12px;line-height:1.7}
 .note{color:var(--mut);font-size:12px;margin-top:10px;line-height:1.7}
@@ -68,7 +73,7 @@ button.go{background:var(--accent);color:#06240f;border:none;border-radius:4px;
 <body>
 
 <header>
-  <h1>내시경 용종 검출 보조</h1>
+  <h1>용종 검출 AI의 병원 간 격차</h1>
   <span class="sub">YOLOv8n-seg · 강건 재학습 · conf {{ conf }} / N {{ n }} / hold {{ k }}</span>
   <span class="badge">연구용 — 임상 진단 사용 불가</span>
 </header>
