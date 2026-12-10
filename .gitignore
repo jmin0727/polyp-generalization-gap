@@ -14,3 +14,7 @@ outputs/*.mp4
 
 # 마스크 캐시 — 앱이 첫 실행 때 자동 생성
 outputs/automask_*.npy
+
+# 발표·제출용 문서 — 저장소에는 올리지 않음
+docs/요약본.md
+docs/발표대본.docx
