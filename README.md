@@ -281,7 +281,7 @@ python app.py          # http://127.0.0.1:5000
 │   └── video.py      프레임 읽기 · UI 마스크 자동 검출(auto_mask)
 ├── app/              Flask 시연 화면
 ├── outputs/          측정 결과 CSV·그림 (가중치 제외)
-├── docs/             작업 내역 · 시연 스크린샷
+├── docs/             시연 스크린샷 · GIF
 └── demo_images/      시연용 이미지
 ```
 
