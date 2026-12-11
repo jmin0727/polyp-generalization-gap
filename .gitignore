@@ -15,10 +15,12 @@ outputs/*.mp4
 # 마스크 캐시 — 앱이 첫 실행 때 자동 생성
 outputs/automask_*.npy
 
-# 발표·제출용 문서 — 저장소에는 올리지 않음
-docs/요약본.md
-docs/발표대본.docx
-docs/내시경_용종검출_작업내역.xlsx
+# 발표·제출용 문서 — 저장소에는 올리지 않음 (docs 에는 이미지만 올림)
+docs/*.md
+docs/*.docx
+docs/*.xlsx
+docs/*.pptx
+docs/*.pdf
 
 # Word·Excel 임시 잠금 파일 — 문서를 열면 생김
 ~$*
