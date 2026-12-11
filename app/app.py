@@ -26,6 +26,16 @@ VIDEOS = {
 
 app = Flask(__name__)
 
+def need(path, how):
+    """없으면 무엇을 해야 하는지 알려주고 멈춘다"""
+    if not Path(path).exists():
+        sys.exit(f"\n[없음] {path}\n  → {how}\n")
+
+need(WEIGHTS,                    "notebooks/10_intervention.ipynb 의 개입② 재학습 셀을 실행하세요")
+need(ROOT / "outputs/runs/unet/best.pt", "notebooks/05_train_unet.ipynb 를 실행하세요")
+for _n, _ in VIDEOS.values():
+    need(VID / f"{_n}.avi",      "README 의 데이터 준비 항목을 참고해 OSF 에서 영상을 받으세요")
+
 print("모델 로딩 중...")
 MODEL = YOLO(str(WEIGHTS))
 MODEL.predict(np.zeros((520, 640, 3), np.uint8), verbose=False)   # 예열
@@ -113,10 +123,33 @@ def fig(name):
     return send_file(OUT / name)
 
 
+ALLOWED  = {".png", ".jpg", ".jpeg", ".bmp", ".webp", ".tif", ".tiff"}
+MAX_SIZE = 20 * 1024 * 1024                     # 20MB
+
+
+def clamp_conf(v):
+    """conf 를 0.01~0.95 로 묶는다. 숫자가 아니면 기본값"""
+    try:
+        return min(max(float(v), 0.01), 0.95)
+    except (TypeError, ValueError):
+        return CONF
+
+
 @app.route("/predict", methods=["POST"])
 def predict():
-    img  = cv2.imdecode(np.frombuffer(request.files["image"].read(), np.uint8), cv2.IMREAD_COLOR)
-    conf = float(request.form.get("conf", CONF))
+    f = request.files.get("image")
+    if f is None or Path(f.filename or "").suffix.lower() not in ALLOWED:
+        return jsonify(error="이미지 파일만 올려주세요 (png · jpg · bmp · webp · tif)"), 400
+
+    buf = f.read()
+    if len(buf) > MAX_SIZE:
+        return jsonify(error=f"{len(buf)/1e6:.0f}MB — 20MB 이하만 가능합니다"), 400
+
+    img = cv2.imdecode(np.frombuffer(buf, np.uint8), cv2.IMREAD_COLOR)
+    if img is None:
+        return jsonify(error="이미지를 읽을 수 없습니다 (파일이 손상되었거나 지원하지 않는 형식)"), 400
+
+    conf = clamp_conf(request.form.get("conf"))
     if request.form.get("fix") == "1":
         img = fix_linear(img, KV_MEAN, KV_STD, thr=THR)
     out = img.copy()
@@ -158,9 +191,15 @@ def stream():
     label = request.args.get("v")
     if label not in VIDEOS:
         return "unknown video", 404
-    return Response(gen(label, float(request.args.get("conf", CONF)),
-                        int(request.args.get("n", N_BEST)),
-                        int(request.args.get("k", K_HOLD))),
+    def as_int(v, default, lo, hi):
+        try:
+            return min(max(int(v), lo), hi)
+        except (TypeError, ValueError):
+            return default
+
+    return Response(gen(label, clamp_conf(request.args.get("conf")),
+                        as_int(request.args.get("n"), N_BEST, 1, 10),
+                        as_int(request.args.get("k"), K_HOLD, 0, 30)),
                     mimetype="multipart/x-mixed-replace; boundary=f")
 
 

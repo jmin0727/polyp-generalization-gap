@@ -19,3 +19,6 @@ outputs/automask_*.npy
 docs/요약본.md
 docs/발표대본.docx
 docs/내시경_용종검출_작업내역.xlsx
+
+# Word·Excel 임시 잠금 파일 — 문서를 열면 생김
+~$*

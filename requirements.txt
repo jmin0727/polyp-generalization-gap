@@ -1,0 +1,25 @@
+# 용종 검출 AI의 병원 간 격차 — 실행 환경
+# Python 3.11 · Windows · RTX 3060 (CUDA 12.6) 기준
+#
+# torch는 CUDA 빌드가 별도 인덱스에 있음. 먼저 이것부터 설치할 것:
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+# CPU만 쓸 경우 --index-url 없이 설치하면 되지만, 학습은 사실상 불가함
+
+# --- 딥러닝 ---
+torch==2.14.1
+torchvision==0.29.1
+ultralytics==8.4.190
+segmentation-models-pytorch==0.6.0
+
+# --- 영상·이미지 ---
+opencv-python==5.0.0.93
+scikit-image==0.26.0
+
+# --- 분석 ---
+numpy==2.5.4
+pandas==3.1.0
+scipy==1.18.1
+matplotlib==3.11.2
+
+# --- 시연 화면 ---
+Flask==3.1.3
